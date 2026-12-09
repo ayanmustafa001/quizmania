@@ -1,0 +1,301 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuizArena — Live Quiz Competition Platform</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1833d2938049936f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#D2BBFF',
+        'on-primary': '#3F008E',
+        'primary-container': '#7C3AED',
+        'on-primary-container': '#EDE0FF',
+        'secondary': '#ADC6FF',
+        'on-secondary': '#002E6A',
+        'secondary-container': '#0566D9',
+        'on-secondary-container': '#E6ECFF',
+        'tertiary': '#FFB784',
+        'on-tertiary': '#4F2500',
+        'tertiary-container': '#A15100',
+        'on-tertiary-container': '#FFE0CD',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'success-container': '#14532D',
+        'on-success-container': '#DCFCE7',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0E1323',
+        'on-background': '#DEE1F9',
+        'surface': '#0E1323',
+        'surface-dim': '#0E1323',
+        'surface-bright': '#34394A',
+        'surface-container-lowest': '#080D1D',
+        'surface-container-low': '#161B2B',
+        'surface-container': '#1A1F30',
+        'surface-container-high': '#25293A',
+        'surface-container-highest': '#2F3446',
+        'on-surface': '#DEE1F9',
+        'surface-variant': '#4A4455',
+        'on-surface-variant': '#CCC3D8',
+        'outline': '#958DA1',
+        'outline-variant': '#4A4455',
+        'inverse-surface': '#DEE1F9',
+        'inverse-on-surface': '#2B3041',
+        'inverse-primary': '#732EE4',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['16px', { lineHeight: '22px', letterSpacing: '0.25px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Shared Top Navigation -->
+  <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+      <a href="../landing-page/LandingPage.html" class="flex items-center gap-gutter-sm text-on-surface shrink-0">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-DEFAULT bg-primary-container text-on-primary-container">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bolt</span>
+        </span>
+        <span class="font-headline text-headline-sm tracking-tight" data-design-text-token="headline-sm">QuizArena</span>
+      </a>
+
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-lg">
+        <a href="../landing-page/LandingPage.html" class="font-label text-label-lg text-primary border-b-2 border-primary py-1" data-design-text-token="label-lg">Overview</a>
+        <a href="../participant-join/ParticipantJoin.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Join Room</a>
+        <a href="../live-leaderboard/LiveLeaderboard.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Leaderboard</a>
+        <a href="../admin-dashboard/AdminDashboard.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Admin Console</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../participant-join/ParticipantJoin.html" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] rounded-DEFAULT bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-bright transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Enter Code</span>
+        </a>
+        <a href="../admin-dashboard/AdminDashboard.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] rounded-DEFAULT bg-primary-container text-on-primary-container font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+          <span data-design-text-token="label-lg">Host Quiz</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero Section -->
+    <section class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+      <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+        <div class="inline-flex items-center gap-gutter-sm self-start px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline-variant">
+          <span aria-hidden="true" class="inline-block w-2.5 h-2.5 rounded-full bg-success"></span>
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Live Arena · 100–500 simultaneous participants</span>
+        </div>
+
+        <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+          Step into the arena and compete live.
+        </h1>
+
+        <p class="text-body-lg text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+          Enter your competition code to join up to 500 players in real time, answer against the clock, and climb the live leaderboard from any browser.
+        </p>
+
+        <!-- Primary Quick-Join Card -->
+        <div class="bg-surface-container border-2 border-primary rounded-lg p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-md">
+          <form action="../participant-join/ParticipantJoin.html" class="flex flex-col sm:flex-row items-stretch sm:items-end gap-gutter-sm">
+            <!-- COMPONENT: input-field-icon -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex-1 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Enter competition code</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined absolute left-3.5 text-primary pointer-events-none" aria-hidden="true">tag</span>
+                <input type="text" name="code" placeholder="QA-4829" aria-label="Competition code" class="w-full min-h-[52px] pl-11 pr-gutter-md py-gutter-sm rounded-DEFAULT bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-outline font-mono text-mono-md uppercase tracking-wider focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+            </label>
+
+            <button type="submit" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-sm min-h-[52px] rounded-DEFAULT bg-primary-container text-on-primary-container font-label text-label-lg hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-opacity duration-state-change shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+              <span data-design-text-token="label-lg">Join Competition</span>
+            </button>
+          </form>
+
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-outline-variant">
+            <span class="text-label-md text-on-surface-variant" data-design-text-token="label-md">No account required for participants</span>
+            <a href="../admin-dashboard/AdminDashboard.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-secondary hover:underline" data-design-text-token="label-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle</span>
+              <span>Hosting an event? Create Competition</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Arena Preview Card -->
+      <div class="lg:col-span-5">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-lg">
+          <header class="flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-secondary" data-design-text-token="label-md">Featured Live Session</span>
+              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Global Cloud Architecture Cup</h2>
+            </div>
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container shrink-0">
+              <span class="text-label-md" data-design-text-token="label-md">Lobby Open</span>
+            </span>
+          </header>
+
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Room Code</span>
+              <span class="font-mono text-mono-lg text-primary tabular-nums" data-design-text-token="mono-lg">QA-4829</span>
+            </div>
+            <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Participants</span>
+              <span class="font-mono text-mono-lg text-on-surface tabular-nums" data-design-text-token="mono-lg">342<span class="text-body-md text-on-surface-variant"> / 500</span></span>
+            </div>
+          </div>
+
+          <!-- Capacity Fill Meter -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between text-label-md text-on-surface-variant">
+              <span data-design-text-token="label-md">Arena Capacity</span>
+              <span class="font-mono text-secondary tabular-nums" data-design-text-token="label-md">68% filled</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100" aria-label="Arena capacity">
+              <div class="h-full w-2/3 rounded-full bg-secondary-container"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between text-body-md">
+              <span class="text-on-surface-variant" data-design-text-token="body-md">Format</span>
+              <span class="text-on-surface font-title text-title-md" data-design-text-token="title-md">15 Questions · 20s Timer</span>
+            </div>
+            <div class="flex items-center justify-between text-body-md">
+              <span class="text-on-surface-variant" data-design-text-token="body-md">Scoring Rule</span>
+              <span class="text-on-surface font-title text-title-md" data-design-text-token="title-md">1,000 pts + Speed Bonus</span>
+            </div>
+          </div>
+
+          <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-md">
+            <span class="text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">Starts in 02:45</span>
+            <a href="../waiting-room/WaitingRoom.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:underline" data-design-text-token="label-lg">
+              <span>Enter Waiting Room</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+    <!-- Platform Capabilities Grid -->
+    <section class="max-w-7xl mx-auto px-gutter-md md:px-page-margin pb-section">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Sub-Second Sync</h3>
+            <span class="material-symbols-outlined text-secondary" aria-hidden="true">speed</span>
+          </header>
+          <p class="text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Questions, countdowns, and answer locks stay synchronized across up to 500 concurrent players on any network.
+          </p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Live Leaderboard</h3>
+            <span class="material-symbols-outlined text-primary" aria-hidden="true">leaderboard</span>
+          </header>
+          <p class="text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Instant rank updates after every question with speed multipliers, streak indicators, and accuracy breakdowns.
+          </p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Host Control Room</h3>
+            <span class="material-symbols-outlined text-secondary" aria-hidden="true">tune</span>
+          </header>
+          <p class="text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Author questions, adjust per-round timers, configure scoring rules, and pace the live competition from one dashboard.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-outline-variant bg-surface-container-lowest">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+      <span class="text-label-md text-on-surface-variant" data-design-text-token="label-md">QuizArena · Real-time Competition Platform</span>
+      <div class="flex items-center gap-gutter-lg">
+        <a href="../participant-join/ParticipantJoin.html" class="text-label-md text-on-surface-variant hover:text-on-surface" data-design-text-token="label-md">Join Room</a>
+        <a href="../admin-dashboard/AdminDashboard.html" class="text-label-md text-on-surface-variant hover:text-on-surface" data-design-text-token="label-md">Admin Console</a>
+      </div>
+    </div>
+  </footer>
+
+
+
+</body></html>

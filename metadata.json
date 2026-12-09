@@ -1,0 +1,6 @@
+{
+  "name": "QuizArena",
+  "description": "Live interactive quiz competition platform with real-time synchronized rooms, live leaderboards, performance results, and an organizer admin console.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

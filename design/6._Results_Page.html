@@ -1,0 +1,249 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Competition Results — QuizArena</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1833d2938049936f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#D2BBFF',
+        'on-primary': '#3F008E',
+        'primary-container': '#7C3AED',
+        'on-primary-container': '#EDE0FF',
+        'secondary': '#ADC6FF',
+        'on-secondary': '#002E6A',
+        'secondary-container': '#0566D9',
+        'on-secondary-container': '#E6ECFF',
+        'tertiary': '#FFB784',
+        'on-tertiary': '#4F2500',
+        'tertiary-container': '#A15100',
+        'on-tertiary-container': '#FFE0CD',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'success-container': '#14532D',
+        'on-success-container': '#DCFCE7',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0E1323',
+        'on-background': '#DEE1F9',
+        'surface': '#0E1323',
+        'surface-dim': '#0E1323',
+        'surface-bright': '#34394A',
+        'surface-container-lowest': '#080D1D',
+        'surface-container-low': '#161B2B',
+        'surface-container': '#1A1F30',
+        'surface-container-high': '#25293A',
+        'surface-container-highest': '#2F3446',
+        'on-surface': '#DEE1F9',
+        'surface-variant': '#4A4455',
+        'on-surface-variant': '#CCC3D8',
+        'outline': '#958DA1',
+        'outline-variant': '#4A4455',
+        'inverse-surface': '#DEE1F9',
+        'inverse-on-surface': '#2B3041',
+        'inverse-primary': '#732EE4',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['16px', { lineHeight: '22px', letterSpacing: '0.25px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Shared Top Navigation -->
+  <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+      <a href="../landing-page/LandingPage.html" class="flex items-center gap-gutter-sm text-on-surface shrink-0">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-DEFAULT bg-primary-container text-on-primary-container">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bolt</span>
+        </span>
+        <span class="font-headline text-headline-sm tracking-tight" data-design-text-token="headline-sm">QuizArena</span>
+      </a>
+
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-lg">
+        <a href="../landing-page/LandingPage.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Overview</a>
+        <a href="../participant-join/ParticipantJoin.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Join Room</a>
+        <a href="../live-leaderboard/LiveLeaderboard.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Leaderboard</a>
+        <a href="../admin-dashboard/AdminDashboard.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Admin Console</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../participant-join/ParticipantJoin.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] rounded-DEFAULT bg-primary-container text-on-primary-container font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+          <span data-design-text-token="label-lg">Join Next Quiz</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-md md:px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+    <!-- Personal Results Banner -->
+    <section class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg md:p-gutter-xl flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
+            <span class="text-label-md" data-design-text-token="label-md">Competition Complete</span>
+          </span>
+          <span class="font-mono text-label-md text-on-surface-variant" data-design-text-token="label-md">QA-4829</span>
+        </div>
+        <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Final Results: Maya Lin</h1>
+        <p class="text-body-md text-on-surface-variant max-w-prose" data-design-text-token="body-md">
+          You finished in the top 2% of 342 participants in the Global Cloud Architecture Cup.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-gutter-md shrink-0">
+        <div class="bg-surface-container-low border border-primary rounded-lg px-gutter-lg py-gutter-md flex flex-col items-center">
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Final Rank</span>
+          <span class="font-mono text-mono-lg text-primary tabular-nums" data-design-text-token="mono-lg">#6 / 342</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Accuracy & Performance Metrics -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Final Score</span>
+        <span class="font-mono text-mono-lg text-on-surface tabular-nums" data-design-text-token="mono-lg">12,680</span>
+        <span class="text-label-md text-secondary tabular-nums" data-design-text-token="label-md">Including +2,680 speed bonus</span>
+      </article>
+
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Accuracy</span>
+        <span class="font-mono text-mono-lg text-success tabular-nums" data-design-text-token="mono-lg">86.7%</span>
+        <span class="text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">13 correct · 2 missed</span>
+      </article>
+
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Avg Response Time</span>
+        <span class="font-mono text-mono-lg text-on-surface tabular-nums" data-design-text-token="mono-lg">4.3s</span>
+        <span class="text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">Arena average: 7.8s</span>
+      </article>
+
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Best Streak</span>
+        <span class="font-mono text-mono-lg text-primary tabular-nums" data-design-text-token="mono-lg">7x</span>
+        <span class="text-label-md text-on-surface-variant" data-design-text-token="label-md">Questions 4 through 10</span>
+      </article>
+    </section>
+
+    <!-- Final Standings Table -->
+    <section class="flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Official Final Standings</h2>
+        <a href="../landing-page/LandingPage.html" class="text-label-lg text-primary hover:underline" data-design-text-token="label-lg">Return Home</a>
+      </div>
+
+      <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto bg-surface-container border border-outline-variant rounded-lg">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-surface-container-high border-b border-outline-variant">
+            <tr>
+              <th scope="col" class="px-gutter-md py-gutter-sm text-on-surface-variant"><span class="font-label text-label-md" data-design-text-token="label-md">Final Rank</span></th>
+              <th scope="col" class="px-gutter-md py-gutter-sm text-on-surface-variant"><span class="font-label text-label-md" data-design-text-token="label-md">Participant</span></th>
+              <th scope="col" class="px-gutter-md py-gutter-sm text-on-surface-variant"><span class="font-label text-label-md" data-design-text-token="label-md">Accuracy</span></th>
+              <th scope="col" class="px-gutter-md py-gutter-sm text-on-surface-variant text-right"><span class="font-label text-label-md" data-design-text-token="label-md">Total Score</span></th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline-variant">
+            <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+              <td class="px-gutter-md py-gutter-md font-mono tabular-nums text-primary"><span data-design-text-token="mono-md">#1</span></td>
+              <td class="px-gutter-md py-gutter-md text-on-surface"><span class="font-title text-title-md" data-design-text-token="title-md">Priya Nair</span></td>
+              <td class="px-gutter-md py-gutter-md text-success tabular-nums"><span class="text-body-md" data-design-text-token="body-md">93.3% (14/15)</span></td>
+              <td class="px-gutter-md py-gutter-md text-right font-mono tabular-nums text-on-surface"><span data-design-text-token="mono-md">14,280</span></td>
+            </tr>
+            <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+              <td class="px-gutter-md py-gutter-md font-mono tabular-nums text-secondary"><span data-design-text-token="mono-md">#2</span></td>
+              <td class="px-gutter-md py-gutter-md text-on-surface"><span class="font-title text-title-md" data-design-text-token="title-md">Marcus Vance</span></td>
+              <td class="px-gutter-md py-gutter-md text-success tabular-nums"><span class="text-body-md" data-design-text-token="body-md">93.3% (14/15)</span></td>
+              <td class="px-gutter-md py-gutter-md text-right font-mono tabular-nums text-on-surface"><span data-design-text-token="mono-md">13,940</span></td>
+            </tr>
+            <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+              <td class="px-gutter-md py-gutter-md font-mono tabular-nums text-on-surface-variant"><span data-design-text-token="mono-md">#3</span></td>
+              <td class="px-gutter-md py-gutter-md text-on-surface"><span class="font-title text-title-md" data-design-text-token="title-md">Elena Rostova</span></td>
+              <td class="px-gutter-md py-gutter-md text-on-surface tabular-nums"><span class="text-body-md" data-design-text-token="body-md">86.7% (13/15)</span></td>
+              <td class="px-gutter-md py-gutter-md text-right font-mono tabular-nums text-on-surface"><span data-design-text-token="mono-md">13,410</span></td>
+            </tr>
+            <tr class="bg-surface-container-highest">
+              <td class="px-gutter-md py-gutter-md font-mono tabular-nums text-primary"><span data-design-text-token="mono-md">#6</span></td>
+              <td class="px-gutter-md py-gutter-md text-primary"><span class="font-title text-title-md" data-design-text-token="title-md">Maya Lin (You)</span></td>
+              <td class="px-gutter-md py-gutter-md text-on-surface tabular-nums"><span class="text-body-md" data-design-text-token="body-md">86.7% (13/15)</span></td>
+              <td class="px-gutter-md py-gutter-md text-right font-mono tabular-nums text-primary"><span data-design-text-token="mono-md">12,680</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+
+
+</body></html>

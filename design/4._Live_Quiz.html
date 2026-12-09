@@ -1,0 +1,291 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Quiz — QuizArena</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1833d2938049936f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#D2BBFF',
+        'on-primary': '#3F008E',
+        'primary-container': '#7C3AED',
+        'on-primary-container': '#EDE0FF',
+        'secondary': '#ADC6FF',
+        'on-secondary': '#002E6A',
+        'secondary-container': '#0566D9',
+        'on-secondary-container': '#E6ECFF',
+        'tertiary': '#FFB784',
+        'on-tertiary': '#4F2500',
+        'tertiary-container': '#A15100',
+        'on-tertiary-container': '#FFE0CD',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'success-container': '#14532D',
+        'on-success-container': '#DCFCE7',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0E1323',
+        'on-background': '#DEE1F9',
+        'surface': '#0E1323',
+        'surface-dim': '#0E1323',
+        'surface-bright': '#34394A',
+        'surface-container-lowest': '#080D1D',
+        'surface-container-low': '#161B2B',
+        'surface-container': '#1A1F30',
+        'surface-container-high': '#25293A',
+        'surface-container-highest': '#2F3446',
+        'on-surface': '#DEE1F9',
+        'surface-variant': '#4A4455',
+        'on-surface-variant': '#CCC3D8',
+        'outline': '#958DA1',
+        'outline-variant': '#4A4455',
+        'inverse-surface': '#DEE1F9',
+        'inverse-on-surface': '#2B3041',
+        'inverse-primary': '#732EE4',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['16px', { lineHeight: '22px', letterSpacing: '0.25px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Focused Live Quiz Header -->
+  <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+    <div class="max-w-5xl mx-auto px-gutter-md md:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-DEFAULT bg-primary-container text-on-primary-container">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bolt</span>
+        </span>
+        <div class="flex flex-col">
+          <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Global Cloud Architecture Cup</span>
+          <span class="font-mono text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">Room QA-4829 · 342 active</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-md">
+        <div class="hidden sm:flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline-variant">
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Score:</span>
+          <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">8,420</span>
+        </div>
+        <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Maya Lin</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-gutter-md md:px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+    <!-- Progress Bar & 30-Second Countdown Row -->
+    <section class="flex flex-col gap-gutter-sm">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span class="font-title text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">Question 9 of 15</span>
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center shrink-0 px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container">
+            <span class="text-label-md" data-design-text-token="label-md">Distributed Systems</span>
+          </span>
+          <span class="text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">60% complete</span>
+        </div>
+
+        <!-- 30-Second Countdown Timer -->
+        <div id="countdown-box" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-DEFAULT bg-surface-container border-2 border-secondary" aria-live="polite">
+          <span class="material-symbols-outlined text-secondary text-title-lg" aria-hidden="true">timer</span>
+          <span id="countdown-value" class="font-mono text-mono-lg text-secondary tabular-nums" data-design-text-token="mono-lg">00:30</span>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-3 rounded-full bg-surface-container-high overflow-hidden" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="Quiz progress">
+        <div class="h-full w-3/5 rounded-full bg-secondary-container"></div>
+      </div>
+    </section>
+
+    <!-- Question Card -->
+    <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-xl">
+      <div class="flex flex-col gap-gutter-sm">
+        <span class="font-label text-label-md text-primary" data-design-text-token="label-md">1,000 Base Points · +500 Speed Bonus</span>
+        <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+          Which partitioning strategy prevents hot-spot keys when scaling a write-heavy time-series database?
+        </h1>
+      </div>
+
+      <!-- Four Clickable Answer Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md" role="radiogroup" aria-label="Answer options">
+        <!-- Option A -->
+        <button type="button" data-option="A" aria-pressed="false" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="option-btn text-left bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-surface-container-high hover:border-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary transition-colors duration-state-change cursor-pointer">
+          <div class="flex items-start gap-gutter-md">
+            <span class="option-letter inline-flex items-center justify-center w-10 h-10 rounded-sm bg-surface-container-highest text-secondary font-mono text-mono-md shrink-0" data-design-text-token="mono-md">A</span>
+            <span class="font-title text-title-md md:text-title-lg text-on-surface" data-design-text-token="title-md">Range partitioning strictly by UTC timestamp</span>
+          </div>
+          <span class="option-check material-symbols-outlined text-primary text-headline-sm hidden shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+        </button>
+
+        <!-- Option B (Selected State) -->
+        <button type="button" data-option="B" aria-pressed="true" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="option-btn text-left bg-surface-container-high border-2 border-primary rounded-md p-gutter-lg flex items-center justify-between gap-gutter-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change cursor-pointer">
+          <div class="flex items-start gap-gutter-md">
+            <span class="option-letter inline-flex items-center justify-center w-10 h-10 rounded-sm bg-primary-container text-on-primary-container font-mono text-mono-md shrink-0" data-design-text-token="mono-md">B</span>
+            <span class="font-title text-title-md md:text-title-lg text-on-surface" data-design-text-token="title-md">Compound key with salted hash prefix + time bucket</span>
+          </div>
+          <span class="option-check material-symbols-outlined text-primary text-headline-sm shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+        </button>
+
+        <!-- Option C -->
+        <button type="button" data-option="C" aria-pressed="false" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="option-btn text-left bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-surface-container-high hover:border-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary transition-colors duration-state-change cursor-pointer">
+          <div class="flex items-start gap-gutter-md">
+            <span class="option-letter inline-flex items-center justify-center w-10 h-10 rounded-sm bg-surface-container-highest text-secondary font-mono text-mono-md shrink-0" data-design-text-token="mono-md">C</span>
+            <span class="font-title text-title-md md:text-title-lg text-on-surface" data-design-text-token="title-md">Single-leader replication with synchronous read replicas</span>
+          </div>
+          <span class="option-check material-symbols-outlined text-primary text-headline-sm hidden shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+        </button>
+
+        <!-- Option D -->
+        <button type="button" data-option="D" aria-pressed="false" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="option-btn text-left bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-surface-container-high hover:border-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary transition-colors duration-state-change cursor-pointer">
+          <div class="flex items-start gap-gutter-md">
+            <span class="option-letter inline-flex items-center justify-center w-10 h-10 rounded-sm bg-surface-container-highest text-secondary font-mono text-mono-md shrink-0" data-design-text-token="mono-md">D</span>
+            <span class="font-title text-title-md md:text-title-lg text-on-surface" data-design-text-token="title-md">Round-robin writes without secondary indexing</span>
+          </div>
+          <span class="option-check material-symbols-outlined text-primary text-headline-sm hidden shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+        </button>
+      </div>
+
+      <!-- Answer Submission Footer -->
+      <footer class="pt-gutter-md border-t border-outline-variant flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-gutter-md">
+        <span id="selection-status" class="text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">Selected: Option B · 248 / 342 players locked</span>
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../live-leaderboard/LiveLeaderboard.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[48px] rounded-DEFAULT bg-primary-container text-on-primary-container font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+            <span data-design-text-token="label-lg">Lock Answer</span>
+          </a>
+        </div>
+      </footer>
+    </article>
+  </main>
+
+  <script>
+    (function () {
+      var buttons = document.querySelectorAll('.option-btn');
+      var statusEl = document.getElementById('selection-status');
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          buttons.forEach(function (b) {
+            b.classList.remove('bg-surface-container-high', 'border-2', 'border-primary');
+            b.classList.add('bg-surface-container-low', 'border', 'border-outline-variant');
+            b.setAttribute('aria-pressed', 'false');
+            var badge = b.querySelector('.option-letter');
+            if (badge) {
+              badge.classList.remove('bg-primary-container', 'text-on-primary-container');
+              badge.classList.add('bg-surface-container-highest', 'text-secondary');
+            }
+            var check = b.querySelector('.option-check');
+            if (check) check.classList.add('hidden');
+          });
+          btn.classList.remove('bg-surface-container-low', 'border', 'border-outline-variant');
+          btn.classList.add('bg-surface-container-high', 'border-2', 'border-primary');
+          btn.setAttribute('aria-pressed', 'true');
+          var activeBadge = btn.querySelector('.option-letter');
+          if (activeBadge) {
+            activeBadge.classList.remove('bg-surface-container-highest', 'text-secondary');
+            activeBadge.classList.add('bg-primary-container', 'text-on-primary-container');
+          }
+          var activeCheck = btn.querySelector('.option-check');
+          if (activeCheck) activeCheck.classList.remove('hidden');
+          if (statusEl) {
+            statusEl.textContent = 'Selected: Option ' + btn.getAttribute('data-option') + ' · 248 / 342 players locked';
+          }
+        });
+      });
+
+      var seconds = 30;
+      var timerEl = document.getElementById('countdown-value');
+      var boxEl = document.getElementById('countdown-box');
+      if (timerEl) {
+        setInterval(function () {
+          seconds = seconds > 0 ? seconds - 1 : 30;
+          timerEl.textContent = '00:' + (seconds < 10 ? '0' + seconds : seconds);
+          if (boxEl) {
+            if (seconds <= 10) {
+              boxEl.classList.remove('border-secondary');
+              boxEl.classList.add('border-warning');
+              timerEl.classList.remove('text-secondary');
+              timerEl.classList.add('text-warning');
+            } else {
+              boxEl.classList.remove('border-warning');
+              boxEl.classList.add('border-secondary');
+              timerEl.classList.remove('text-warning');
+              timerEl.classList.add('text-secondary');
+            }
+          }
+        }, 1000);
+      }
+    })();
+  </script>
+
+
+</body></html>

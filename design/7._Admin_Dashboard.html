@@ -1,0 +1,378 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — QuizArena</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1833d2938049936f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#D2BBFF',
+        'on-primary': '#3F008E',
+        'primary-container': '#7C3AED',
+        'on-primary-container': '#EDE0FF',
+        'secondary': '#ADC6FF',
+        'on-secondary': '#002E6A',
+        'secondary-container': '#0566D9',
+        'on-secondary-container': '#E6ECFF',
+        'tertiary': '#FFB784',
+        'on-tertiary': '#4F2500',
+        'tertiary-container': '#A15100',
+        'on-tertiary-container': '#FFE0CD',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'success-container': '#14532D',
+        'on-success-container': '#DCFCE7',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0E1323',
+        'on-background': '#DEE1F9',
+        'surface': '#0E1323',
+        'surface-dim': '#0E1323',
+        'surface-bright': '#34394A',
+        'surface-container-lowest': '#080D1D',
+        'surface-container-low': '#161B2B',
+        'surface-container': '#1A1F30',
+        'surface-container-high': '#25293A',
+        'surface-container-highest': '#2F3446',
+        'on-surface': '#DEE1F9',
+        'surface-variant': '#4A4455',
+        'on-surface-variant': '#CCC3D8',
+        'outline': '#958DA1',
+        'outline-variant': '#4A4455',
+        'inverse-surface': '#DEE1F9',
+        'inverse-on-surface': '#2B3041',
+        'inverse-primary': '#732EE4',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['16px', { lineHeight: '22px', letterSpacing: '0.25px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Shared Top Navigation -->
+  <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+      <a href="../landing-page/LandingPage.html" class="flex items-center gap-gutter-sm text-on-surface shrink-0">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-DEFAULT bg-primary-container text-on-primary-container">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bolt</span>
+        </span>
+        <span class="font-headline text-headline-sm tracking-tight" data-design-text-token="headline-sm">QuizArena</span>
+      </a>
+
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-lg">
+        <a href="../landing-page/LandingPage.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Overview</a>
+        <a href="../participant-join/ParticipantJoin.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Join Room</a>
+        <a href="../live-leaderboard/LiveLeaderboard.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Leaderboard</a>
+        <a href="../admin-dashboard/AdminDashboard.html" class="font-label text-label-lg text-primary border-b-2 border-primary py-1" data-design-text-token="label-lg">Admin Console</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <span class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container border border-outline-variant font-mono text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">QA-4829 · 342/500</span>
+        <a href="../waiting-room/WaitingRoom.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[40px] rounded-DEFAULT bg-primary-container text-on-primary-container font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+          <span data-design-text-token="label-lg">Launch Live</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md md:px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+    <!-- Top Live Control Bar -->
+    <section class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <h1 class="font-headline text-headline-md md:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Organizer Dashboard</h1>
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center shrink-0 px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container">
+            <span class="text-label-md" data-design-text-token="label-md">Lobby Ready</span>
+          </span>
+        </div>
+        <p class="text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          Create quizzes, manage questions, control live competition pacing, and monitor real-time participant statistics.
+        </p>
+      </div>
+
+      <!-- Live Session Controls -->
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <button type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[40px] rounded-DEFAULT bg-secondary-container text-on-secondary-container font-label text-label-lg hover:opacity-90">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">skip_next</span>
+          <span data-design-text-token="label-lg">Next Question</span>
+        </button>
+        <button type="button" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[40px] rounded-DEFAULT bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-bright">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">pause</span>
+          <span data-design-text-token="label-lg">Pause Timer</span>
+        </button>
+        <button type="button" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[40px] rounded-DEFAULT bg-error-container text-on-error-container font-label text-label-lg hover:opacity-90">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">stop_circle</span>
+          <span data-design-text-token="label-lg">End Quiz</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Participant Statistics Row -->
+    <section aria-label="Participant Statistics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Connected Players</span>
+          <span class="material-symbols-outlined text-secondary" aria-hidden="true">groups</span>
+        </header>
+        <span class="font-mono text-mono-lg text-on-surface tabular-nums" data-design-text-token="mono-lg">342 / 500</span>
+        <span class="text-label-md text-success tabular-nums" data-design-text-token="label-md">68.4% capacity · 18ms sync</span>
+      </article>
+
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Answers Locked (Q9)</span>
+          <span class="material-symbols-outlined text-primary" aria-hidden="true">check_circle</span>
+        </header>
+        <span class="font-mono text-mono-lg text-primary tabular-nums" data-design-text-token="mono-lg">248 / 342</span>
+        <span class="text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">72.5% response rate</span>
+      </article>
+
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Average Accuracy</span>
+          <span class="material-symbols-outlined text-success" aria-hidden="true">analytics</span>
+        </header>
+        <span class="font-mono text-mono-lg text-success tabular-nums" data-design-text-token="mono-lg">78.4%</span>
+        <span class="text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">Across rounds Q1–Q8</span>
+      </article>
+
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Median Response</span>
+          <span class="material-symbols-outlined text-secondary" aria-hidden="true">speed</span>
+        </header>
+        <span class="font-mono text-mono-lg text-on-surface tabular-nums" data-design-text-token="mono-lg">4.6s</span>
+        <span class="text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">Out of 20s question timer</span>
+      </article>
+    </section>
+
+    <!-- Main 12-Column Admin Workspace -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+      <!-- Left Column: Competition Setup, Timer & Scoring Rules -->
+      <section class="lg:col-span-5 flex flex-col gap-gutter-lg">
+        <!-- Competition Creation Card -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Quiz Creation &amp; Setup</h2>
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">QA-4829</span>
+              <button type="button" class="text-label-md text-secondary hover:underline" data-design-text-token="label-md">+ New Quiz</button>
+            </div>
+          </header>
+
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Competition Title</span>
+            <input type="text" value="Global Cloud Architecture Cup" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-DEFAULT bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Max Capacity</span>
+              <select class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-DEFAULT bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+                <option>500 Participants</option>
+                <option>250 Participants</option>
+                <option>100 Participants</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Question Timer</span>
+              <select class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-DEFAULT bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+                <option>20 Seconds</option>
+                <option>15 Seconds</option>
+                <option>30 Seconds</option>
+              </select>
+            </label>
+          </div>
+        </article>
+
+        <!-- Scoring Rules Card -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Scoring Rules</h2>
+            <span class="material-symbols-outlined text-secondary" aria-hidden="true">tune</span>
+          </header>
+
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Base Points</span>
+              <input type="number" value="1000" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-DEFAULT bg-surface-container-lowest border border-outline-variant text-on-surface font-mono text-mono-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Max Speed Bonus</span>
+              <input type="number" value="500" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-DEFAULT bg-surface-container-lowest border border-outline-variant text-on-surface font-mono text-mono-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+            <label class="flex items-center justify-between gap-gutter-md cursor-pointer">
+              <span class="text-body-md text-on-surface" data-design-text-token="body-md">Enable streak multiplier (up to 1.5x)</span>
+              <input type="checkbox" checked class="w-5 h-5 rounded-sm bg-surface-container-lowest border-outline-variant text-primary-container focus:ring-primary">
+            </label>
+            <label class="flex items-center justify-between gap-gutter-md cursor-pointer">
+              <span class="text-body-md text-on-surface" data-design-text-token="body-md">Show live leaderboard after each round</span>
+              <input type="checkbox" checked class="w-5 h-5 rounded-sm bg-surface-container-lowest border-outline-variant text-primary-container focus:ring-primary">
+            </label>
+          </div>
+        </article>
+      </section>
+
+      <!-- Right Column: Question Editor & Question Bank -->
+      <section class="lg:col-span-7 flex flex-col gap-gutter-lg">
+        <!-- Active Question Editor -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-primary" data-design-text-token="label-md">Editing Question 9 of 15</span>
+              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Question Editor</h2>
+            </div>
+            <button type="button" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-DEFAULT bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-md hover:bg-surface-bright">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              <span data-design-text-token="label-md">Add Question</span>
+            </button>
+          </header>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Question Prompt</span>
+            <textarea rows="2" class="w-full px-gutter-md py-gutter-sm rounded-DEFAULT bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">Which partitioning strategy prevents hot-spot keys when scaling a write-heavy time-series database?</textarea>
+          </label>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm bg-surface-container-low border border-outline-variant rounded-DEFAULT p-gutter-sm">
+              <span class="font-mono text-mono-md text-on-surface-variant px-gutter-xs" data-design-text-token="mono-md">A</span>
+              <input type="text" value="Range partitioning strictly by UTC timestamp" class="w-full bg-transparent border-0 text-on-surface font-body text-body-md focus:ring-0 p-0">
+            </div>
+            <div class="flex items-center gap-gutter-sm bg-success-container border border-success rounded-DEFAULT p-gutter-sm">
+              <span class="font-mono text-mono-md text-on-success-container px-gutter-xs" data-design-text-token="mono-md">B</span>
+              <input type="text" value="Compound key with salted hash + time bucket" class="w-full bg-transparent border-0 text-on-success-container font-body text-body-md focus:ring-0 p-0">
+            </div>
+            <div class="flex items-center gap-gutter-sm bg-surface-container-low border border-outline-variant rounded-DEFAULT p-gutter-sm">
+              <span class="font-mono text-mono-md text-on-surface-variant px-gutter-xs" data-design-text-token="mono-md">C</span>
+              <input type="text" value="Single-leader synchronous read replicas" class="w-full bg-transparent border-0 text-on-surface font-body text-body-md focus:ring-0 p-0">
+            </div>
+            <div class="flex items-center gap-gutter-sm bg-surface-container-low border border-outline-variant rounded-DEFAULT p-gutter-sm">
+              <span class="font-mono text-mono-md text-on-surface-variant px-gutter-xs" data-design-text-token="mono-md">D</span>
+              <input type="text" value="Round-robin writes without indexing" class="w-full bg-transparent border-0 text-on-surface font-body text-body-md focus:ring-0 p-0">
+            </div>
+          </div>
+
+          <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-md">
+            <span class="text-label-md text-success" data-design-text-token="label-md">Correct answer: Option B</span>
+            <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="px-gutter-md py-gutter-sm rounded-DEFAULT bg-primary-container text-on-primary-container font-label text-label-lg hover:opacity-90">
+              <span data-design-text-token="label-lg">Save Question</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Question Queue Table -->
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto bg-surface-container border border-outline-variant rounded-lg">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container-high border-b border-outline-variant">
+              <tr>
+                <th scope="col" class="px-gutter-md py-gutter-sm text-on-surface-variant"><span class="font-label text-label-md" data-design-text-token="label-md">#</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm text-on-surface-variant"><span class="font-label text-label-md" data-design-text-token="label-md">Question</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm text-on-surface-variant"><span class="font-label text-label-md" data-design-text-token="label-md">Timer</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm text-on-surface-variant text-right"><span class="font-label text-label-md" data-design-text-token="label-md">Action</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr class="hover:bg-surface-container-high">
+                <td class="px-gutter-md py-gutter-sm font-mono tabular-nums text-on-surface-variant"><span data-design-text-token="mono-md">Q8</span></td>
+                <td class="px-gutter-md py-gutter-sm text-on-surface"><span class="text-body-md" data-design-text-token="body-md">CAP theorem trade-off during network partition</span></td>
+                <td class="px-gutter-md py-gutter-sm font-mono tabular-nums text-on-surface-variant"><span class="text-body-md" data-design-text-token="body-md">20s</span></td>
+                <td class="px-gutter-md py-gutter-sm text-right"><button type="button" class="text-label-md text-secondary hover:underline" data-design-text-token="label-md">Edit</button></td>
+              </tr>
+              <tr class="bg-surface-container-highest">
+                <td class="px-gutter-md py-gutter-sm font-mono tabular-nums text-primary"><span data-design-text-token="mono-md">Q9</span></td>
+                <td class="px-gutter-md py-gutter-sm text-on-surface"><span class="font-title text-title-md text-primary" data-design-text-token="title-md">Preventing hot-spot keys in time-series DB</span></td>
+                <td class="px-gutter-md py-gutter-sm font-mono tabular-nums text-on-surface"><span class="text-body-md" data-design-text-token="body-md">20s</span></td>
+                <td class="px-gutter-md py-gutter-sm text-right"><span class="text-label-md text-primary" data-design-text-token="label-md">Editing</span></td>
+              </tr>
+              <tr class="hover:bg-surface-container-high">
+                <td class="px-gutter-md py-gutter-sm font-mono tabular-nums text-on-surface-variant"><span data-design-text-token="mono-md">Q10</span></td>
+                <td class="px-gutter-md py-gutter-sm text-on-surface"><span class="text-body-md" data-design-text-token="body-md">Idempotency keys in distributed payment APIs</span></td>
+                <td class="px-gutter-md py-gutter-sm font-mono tabular-nums text-on-surface-variant"><span class="text-body-md" data-design-text-token="body-md">25s</span></td>
+                <td class="px-gutter-md py-gutter-sm text-right"><button type="button" class="text-label-md text-secondary hover:underline" data-design-text-token="label-md">Edit</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+
+
+</body></html>
